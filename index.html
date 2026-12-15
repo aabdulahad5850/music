@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SONICFLOW - Music Playlist Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="box1" id="preloader">
+        <div class="box2">
+            <div class="box3"></div>
+            <div class="box4"></div>
+            <div class="box5"></div>
+            <div class="box6"></div>
+            <div class="box7"></div>
+        </div>
+        <span class="box8">SONICFLOW</span>
+    </div>
+
+    <div class="box9">
+        <aside class="box10">
+            <div class="box11">
+                <i class="fa-solid fa-sliders box12"></i>
+                <span class="box13">SONICFLOW</span>
+            </div>
+
+            <nav class="box14">
+                <button class="box15 active" data-nav="all">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>All Tracks</span>
+                </button>
+                <button class="box15" data-nav="favorites">
+                    <i class="fa-solid fa-bookmark"></i>
+                    <span>Liked Songs</span>
+                </button>
+                <button class="box15" data-nav="recent">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Recently Added</span>
+                </button>
+            </nav>
+
+            <div class="box16">
+                <div class="box17">
+                    <span>PLAYLISTS</span>
+                    <button class="box18" id="openPlaylistModalBtn" title="New Playlist">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+                <ul class="box19" id="playlistList"></ul>
+            </div>
+
+            <div class="box20">
+                <label for="audioUploadInput" class="box21" id="uploadTriggerBtn">
+                    <i class="fa-solid fa-upload"></i>
+                    <span>Upload Audio</span>
+                </label>
+                <input type="file" id="audioUploadInput" accept="audio/*" multiple hidden>
+            </div>
+        </aside>
+
+        <main class="box22">
+            <header class="box23">
+                <div class="box24">
+                    <i class="fa-solid fa-magnifying-glass box25"></i>
+                    <input type="text" id="searchInput" class="box26" placeholder="Search tracks, artists, or playlists...">
+                </div>
+
+                <div class="box27">
+                    <button class="box28" id="themeToggleBtn" title="Toggle Theme">
+                        <i class="fa-solid fa-circle-half-stroke"></i>
+                    </button>
+                    <button class="box29" id="createDemoTrackBtn">
+                        <i class="fa-solid fa-wave-square"></i>
+                        <span>Add Synth Demo</span>
+                    </button>
+                </div>
+            </header>
+
+            <section class="box30" id="heroBanner">
+                <div class="box31">
+                    <div class="box32">
+                        <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=600&q=80" alt="" class="box33" id="heroCover">
+                        <div class="box34">
+                            <i class="fa-solid fa-signal"></i>
+                        </div>
+                    </div>
+                    <div class="box35">
+                        <span class="box36" id="viewBadge">STUDIO COLLECTION</span>
+                        <h1 class="box37" id="viewTitle">All Tracks</h1>
+                        <p class="box38" id="viewSubtitle">Curated working tracks, persistent local storage, real-time EQ tuning, and dual layout views.</p>
+                        <div class="box39">
+                            <button class="box40" id="playAllBtn">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Play All</span>
+                            </button>
+                            <button class="box41" id="shuffleAllBtn">
+                                <i class="fa-solid fa-shuffle"></i>
+                                <span>Shuffle</span>
+                            </button>
+                            <span class="box42" id="trackCounter">0 Tracks</span>
+                        </div>
+                    </div>
+                </div>
+                <canvas id="visualizerCanvas" class="box43"></canvas>
+            </section>
+
+            <section class="box44">
+                <div class="box45" id="dropZone">
+                    <i class="fa-solid fa-file-audio box46"></i>
+                    <p class="box47">Drag and drop audio files here to add them directly to your active view</p>
+                </div>
+
+                <div class="box85">
+                    <div class="box86">
+                        <span class="box87">LIBRARY VIEW</span>
+                        <div class="box88">
+                            <button class="box89 active" id="listViewBtn" title="List View">
+                                <i class="fa-solid fa-list"></i>
+                                <span>List</span>
+                            </button>
+                            <button class="box89" id="gridViewBtn" title="Grid Cards View">
+                                <i class="fa-solid fa-grip"></i>
+                                <span>Cards</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button class="box90" id="resetStorageBtn" title="Reset Demo Data">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Reset Library</span>
+                    </button>
+                </div>
+
+                <div class="box48" id="tracksWrapper">
+                    <div class="box49" id="listHeader">
+                        <span class="box50">#</span>
+                        <span class="box51">TITLE</span>
+                        <span class="box52">ARTIST</span>
+                        <span class="box53">PLAYLIST</span>
+                        <span class="box54">DURATION</span>
+                        <span class="box55">ACTIONS</span>
+                    </div>
+                    <div class="box56" id="tracksContainer"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="box57">
+        <div class="box58">
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=200&q=80" alt="" class="box59" id="playerCover">
+            <div class="box60">
+                <h4 class="box61" id="playerTitle">No Track Selected</h4>
+                <p class="box62" id="playerArtist">Select or upload a track</p>
+            </div>
+            <button class="box63" id="playerLikeBtn" title="Favorite">
+                <i class="fa-regular fa-bookmark"></i>
+            </button>
+        </div>
+
+        <div class="box64">
+            <div class="box65">
+                <button class="box66" id="shuffleBtn" title="Shuffle">
+                    <i class="fa-solid fa-shuffle"></i>
+                </button>
+                <button class="box66" id="prevBtn" title="Previous">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button class="box67" id="playPauseBtn" title="Play/Pause">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+                <button class="box66" id="nextBtn" title="Next">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+                <button class="box66" id="repeatBtn" title="Repeat">
+                    <i class="fa-solid fa-repeat"></i>
+                </button>
+            </div>
+            <div class="box68">
+                <span class="box69" id="currentTimeEl">0:00</span>
+                <input type="range" id="progressBar" class="box70" value="0" min="0" max="100" step="0.1">
+                <span class="box69" id="durationEl">0:00</span>
+            </div>
+        </div>
+
+        <div class="box71">
+            <button class="box91" id="speedBtn" title="Playback Speed">1.0x</button>
+            <button class="box66" id="eqToggleBtn" title="Audio Equalizer">
+                <i class="fa-solid fa-sliders"></i>
+            </button>
+            <button class="box66" id="muteBtn" title="Mute">
+                <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <input type="range" id="volumeBar" class="box72" value="80" min="0" max="100">
+        </div>
+    </footer>
+
+    <div class="box92" id="eqDrawer">
+        <div class="box93">
+            <span class="box94">STUDIO EQUALIZER & DSP</span>
+            <button class="box95" id="resetEqBtn">Flat</button>
+        </div>
+        <div class="box96">
+            <div class="box97">
+                <label class="box98" for="bassSlider">BASS</label>
+                <input type="range" id="bassSlider" class="box99" min="-12" max="12" value="0" step="1">
+                <span class="box100" id="bassVal">0 dB</span>
+            </div>
+            <div class="box97">
+                <label class="box98" for="midSlider">MID</label>
+                <input type="range" id="midSlider" class="box99" min="-12" max="12" value="0" step="1">
+                <span class="box100" id="midVal">0 dB</span>
+            </div>
+            <div class="box97">
+                <label class="box98" for="trebleSlider">TREBLE</label>
+                <input type="range" id="trebleSlider" class="box99" min="-12" max="12" value="0" step="1">
+                <span class="box100" id="trebleVal">0 dB</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="box73" id="playlistModal">
+        <div class="box74">
+            <div class="box75">
+                <h3 class="box76">Create New Playlist</h3>
+                <button class="box77" id="closePlaylistModalBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="playlistForm" class="box78">
+                <div class="box79">
+                    <label for="playlistNameInput" class="box80">Playlist Name</label>
+                    <input type="text" id="playlistNameInput" class="box81" placeholder="e.g. Deep Focus Sessions" required>
+                </div>
+                <div class="box79">
+                    <label for="playlistDescInput" class="box80">Description</label>
+                    <input type="text" id="playlistDescInput" class="box81" placeholder="Minimal techno, ambient, and bass">
+                </div>
+                <button type="submit" class="box82" id="savePlaylistBtn">Create Playlist</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="box73" id="assignModal">
+        <div class="box74">
+            <div class="box75">
+                <h3 class="box76">Add to Playlist</h3>
+                <button class="box77" id="closeAssignModalBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="box83" id="assignPlaylistOptions"></div>
+        </div>
+    </div>
+
+    <div class="box84" id="toastNotification">Action completed</div>
+
+    <audio id="audioEngine" crossorigin="anonymous"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
